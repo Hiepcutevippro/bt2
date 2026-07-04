@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        
+        /* Tùy chỉnh thanh cuộn - tông xanh dương/mint dịu */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #eef6fb; }
+        ::-webkit-scrollbar-thumb { background: #a5e0d3; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5eead4; }
+
+        /* Đảm bảo vùng chứa biểu đồ không tràn trên màn hình nhỏ */
+        .chart-wrap { position: relative; width: 100%; }
+
+        /* Nền blob mờ dịu mắt, tạo cảm giác thư giãn xuyên suốt trang */
+        body { position: relative; overflow-x: hidden; }
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(90px);
+            z-index: -1;
+            pointer-events: none;
+        }
+        body::before {
+            width: 420px; height: 420px;
+            background: #38BDF8;
+            opacity: 0.18;
+            top: -140px; left: -140px;
+        }
+        body::after {
+            width: 380px; height: 380px;
+            background: #5EEAD4;
+            opacity: 0.22;
+            bottom: -140px; right: -120px;
+        }
+
+        /* Donut chart center label */
+        .donut-center {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            pointer-events: none;
+        }
